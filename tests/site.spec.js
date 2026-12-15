@@ -1,40 +1,44 @@
 const { test, expect } = require('@playwright/test');
 
-test('page loads with no script errors', async ({ page }) => {
+test('page loads with no script errors or missing files', async ({ page }) => {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Integrated engineering');
+  await expect(page.locator('h1')).toHaveText('MEPF contractor for high-rises');
+  await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
 });
 
-test('project filter shows only ongoing projects', async ({ page }) => {
+test('every nav link lands on a section', async ({ page }) => {
   await page.goto('/');
-  await page.click('#f-ongoing');
-  const tags = await page.locator('#plist .st').allTextContents();
-  expect(tags.length).toBeGreaterThan(0);
-  expect(new Set(tags)).toEqual(new Set(['Ongoing']));
+  const hrefs = await page.locator('a[href^="#"]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')))]);
+  for (const h of hrefs) await expect(page.locator(h === '#top' ? 'main#top' : h)).toHaveCount(1);
 });
 
-test('tower finishes building at the end of its section', async ({ page }) => {
+test('services list swaps the photo', async ({ page, isMobile }) => {
   await page.goto('/');
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    const t = document.querySelector('.build .track');
-    scrollTo(0, t.offsetTop + t.offsetHeight - innerHeight);
-  });
-  await expect(page.locator('#done')).toHaveAttribute('opacity', '1');
+  const row = page.locator('#services li[data-peek-to="elec"]');
+  if (isMobile) await row.tap(); else await row.hover();
+  await expect(page.locator('#services img[data-peek-for="elec"]')).toBeVisible();
 });
 
-test('before-and-after slider moves', async ({ page }) => {
+test('every image has alt text and size', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#ba-range').fill('20');
-  await expect(page.locator('#ba')).toHaveAttribute('style', /--x: ?20%/);
+  const bad = await page.locator('img').evaluateAll(is => is.filter(i => !i.hasAttribute('alt') || !i.getAttribute('width')).map(i => i.src));
+  expect(bad).toEqual([]);
 });
 
-test('contact form points to the HOABI inbox', async ({ page }) => {
+test('quote form goes to the HOABI inbox', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#contact')).toContainText('hoabuilders@gmail.com');
+  await expect(page.locator('#quote form')).toHaveAttribute('action', 'mailto:hoabuilders@gmail.com');
+  await expect(page.locator('#quote label')).toHaveCount(5);
+});
+
+test('no sideways scroll', async ({ page }) => {
+  await page.goto('/');
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(over).toBeLessThanOrEqual(0);
 });
 
 test('full-page screenshot', async ({ page }, info) => {
