@@ -1,0 +1,24 @@
+# H.O. Abalos BuildTech website
+
+Company website for H.O. Abalos BuildTech Integrated Inc., built from the company profile.
+
+- `site/` – the website (plain HTML, CSS and JS, no build step). Open `site/index.html` or run `npm run serve`.
+- `tests/` – Playwright checks on desktop and phone: no script errors, project filter, scroll-built tower, before/after slider, contact email, and full-page screenshots in `screenshots/`.
+- `vendor/` – design and tooling repos, added as git submodules:
+  - `taste-skill` – [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill): agent skill for art direction and design taste.
+  - `vercel-agent-skills` – [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), which holds the `web-design-guidelines` skill (UI, accessibility and UX review).
+  - `awesome-design-skills` – [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills): 68 DESIGN.md / SKILL.md style files.
+  - `screenshot-to-code` – [abi/screenshot-to-code](https://github.com/abi/screenshot-to-code): turns a screenshot into HTML/Tailwind code. It is a separate app; see its README to run it (needs an AI API key).
+- `.claude/skills/` – links to `taste-skill` and `web-design-guidelines`, so Claude Code picks them up in this repo.
+
+## Setup
+
+```sh
+git clone --recurse-submodules https://github.com/hoabiagent/hoabi-website.git
+cd hoabi-website
+npm install
+npx playwright install chromium
+npm test
+```
+
+If you cloned without `--recurse-submodules`, run `git submodule update --init`.

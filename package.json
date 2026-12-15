@@ -1,0 +1,13 @@
+{
+  "name": "hoabi-website",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes http-server site -p 4173 -c-1",
+    "test": "playwright test",
+    "screenshots": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "http-server": "14.1.1"
+  }
+}
