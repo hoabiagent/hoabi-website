@@ -5,7 +5,7 @@ test('page loads with no script errors or missing files', async ({ page }) => {
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('MEPF contractor for high-rises');
+  await expect(page.locator('h1')).toContainText('MEPF systems');
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
 });
@@ -16,11 +16,19 @@ test('every nav link lands on a section', async ({ page }) => {
   for (const h of hrefs) await expect(page.locator(h === '#top' ? 'main#top' : h)).toHaveCount(1);
 });
 
-test('services list swaps the photo', async ({ page, isMobile }) => {
+test('project filter and preview work', async ({ page }) => {
   await page.goto('/');
-  const row = page.locator('#services li[data-peek-to="elec"]');
-  if (isMobile) await row.tap(); else await row.hover();
-  await expect(page.locator('#services img[data-peek-for="elec"]')).toBeVisible();
+  await page.click('[data-f="Completed"]');
+  const tags = await page.locator('#plist .st').allTextContents();
+  expect(new Set(tags)).toEqual(new Set(['Completed']));
+  await page.locator('#plist button').nth(1).click();
+  await expect(page.locator('#pv-name')).toHaveText(await page.locator('#plist button .nm').nth(1).evaluate(e => e.firstChild.textContent));
+});
+
+test('tower finishes building at the end of its section', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; const t = document.querySelector('.tower .track'); scrollTo(0, t.getBoundingClientRect().top + scrollY + t.offsetHeight - innerHeight); });
+  await expect(page.locator('#done')).toHaveAttribute('opacity', '1');
 });
 
 test('every image has alt text and size', async ({ page }) => {
@@ -31,8 +39,8 @@ test('every image has alt text and size', async ({ page }) => {
 
 test('quote form goes to the HOABI inbox', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#quote form')).toHaveAttribute('action', 'mailto:hoabuilders@gmail.com');
-  await expect(page.locator('#quote label')).toHaveCount(5);
+  await expect(page.locator('#contact')).toContainText('hoabuilders@gmail.com');
+  await expect(page.locator('#qform label')).toHaveCount(6);
 });
 
 test('no sideways scroll', async ({ page }) => {
