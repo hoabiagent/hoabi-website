@@ -23,3 +23,13 @@ npm test
 ```
 
 If you cloned without `--recurse-submodules`, run `git submodule update --init`.
+
+## Photo upscaling
+
+`tools/upscale.py` runs [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (`RealESRGAN_x4plus` weights, loaded with `spandrel` on CPU) over the photos extracted from the company profile and saves sharper WebP files (max 1600px, hero 2400px):
+
+```sh
+pip install torch spandrel pillow numpy
+curl -L -o /tmp/esr/RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+python tools/upscale.py <source-jpg-folder> site/img
+```
