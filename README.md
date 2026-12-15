@@ -15,7 +15,7 @@ Company website for H.O. Abalos BuildTech Integrated Inc., built from the compan
 ## Setup
 
 ```sh
-git clone --recurse-submodules https://github.com/hoabiagent/hoabi-website.git
+git clone --recurse-submodules https://github.com/Hoabuildtech/hoabuildtech.github.io.git
 cd hoabi-website
 npm install
 npx playwright install chromium
@@ -38,4 +38,4 @@ python tools/upscale.py <source-jpg-folder> site/img
 
 The site is published with GitHub Pages by `.github/workflows/pages.yml`, which deploys the `site/` folder on every push to `main` that changes it (or run it by hand from the Actions tab). One-time setup: Settings → Pages → Source: **GitHub Actions**. On a free GitHub plan the repository must be public for Pages to work.
 
-Live address: https://hoabiagent.github.io/hoabi-website/ (a custom domain can be added later under Settings → Pages → Custom domain).
+Live address: https://hoabuildtech.github.io/ (a custom domain can be added later under Settings → Pages → Custom domain).
