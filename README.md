@@ -33,3 +33,9 @@ pip install torch spandrel pillow numpy
 curl -L -o /tmp/esr/RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
 python tools/upscale.py <source-jpg-folder> site/img
 ```
+
+## Hosting
+
+The site is published with GitHub Pages by `.github/workflows/pages.yml`, which deploys the `site/` folder on every push to `main` that changes it (or run it by hand from the Actions tab). One-time setup: Settings → Pages → Source: **GitHub Actions**. On a free GitHub plan the repository must be public for Pages to work.
+
+Live address: https://hoabiagent.github.io/hoabi-website/ (a custom domain can be added later under Settings → Pages → Custom domain).
