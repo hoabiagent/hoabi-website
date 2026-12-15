@@ -1,366 +1,524 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"><script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H.O. Abalos BuildTech</title>
-<meta name="claude:search" content="Company website for H.O. Abalos BuildTech Integrated Inc., an MEPF contractor in the Philippines. Visitors read its six trades, scroll a tower that builds floor by floor, browse a timetable of ongoing and completed projects, read the company history and partners, and send a quote request. Dark green and white engineering look with bold wide type and green-toned site photos.">
-<meta name="description" content="Mechanical, electrical, plumbing and fire protection contractor for high-rise buildings in the Philippines, in the trade since 1996.">
-<meta name="theme-color" content="#0e1310">
-<link rel="icon" href="img/logo.png">
+<meta name="claude:search" content="Company website for H.O. Abalos BuildTech Integrated Inc., an MEPF contractor in the Philippines. Visitors read about the company history, services, partners and projects, watch an illustrated tower build up as they scroll, compare before and after photos with a slider, and find contact details. Dark charcoal-green corporate site with a skyline hero, animated timeline, project gallery and filter tabs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--dk:#0e1310;--dk2:#161d18;--pa:#f3f2ed;--ink:#0e1310;--g:#3d9b2c;--g2:#79c94f;--gd:#1d4a16;--mute:#9aa69e;--mute2:#5b625d;--line:rgba(255,255,255,.14);--lineD:rgba(14,19,16,.16);--wide:"Archivo",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0e1411;--bg2:#141c17;--card:#1a241e;--line:#2a372f;--ink:#eef2ef;--mute:#a9b6ae;--g:#4fae32;--g2:#8fd14f;--silver:#cfd6d2}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--dk);color:#fff;font:17px/1.6 var(--wide);font-stretch:100%;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--wide);font-stretch:118%;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,60px)}
-h3{font-size:clamp(20px,1.8vw,24px);font-stretch:110%;font-weight:700}
-p{margin:0 0 1em;max-width:62ch}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(64px,9vw,128px)}
-.light{background:var(--pa);color:var(--ink)}
-.light .mute{color:var(--mute2)}
-.mute{color:var(--mute)}
-.rule{border-top:6px solid currentColor;padding-top:20px}
-.lbl{font-size:14px;font-weight:600;color:var(--g2)}
-.light .lbl{color:var(--gd)}
-:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
-.light :focus-visible{outline-color:var(--gd)}
-/* duotone photos */
-.duo{background:var(--gd);overflow:hidden;position:relative}
-.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.08);mix-blend-mode:multiply;transition:filter .5s,transform .6s}
-.duo:hover img,.duo.on img{filter:none;mix-blend-mode:normal;transform:scale(1.03)}
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:30;background:rgba(14,19,16,.94);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.brand img{height:40px;width:auto}
-.brand b{font:800 17px/1 var(--wide);font-stretch:118%}
-.brand small{display:block;font-size:11px;color:var(--mute);margin-top:3px;font-weight:500}
-nav{margin-left:auto;display:flex;gap:2px}
-nav a{text-decoration:none;font-size:15px;font-weight:500;padding:12px 14px;color:#dfe5e1}
-nav a:hover{color:var(--g2)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--g);color:#fff;font:700 16px var(--wide);font-stretch:110%;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .1s}
-.btn:hover{background:#4bb238}.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
-.btn.ghost:hover{background:rgba(255,255,255,.08)}
-#menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);color:#fff;font:600 15px var(--wide)}
-@media(max-width:960px){nav,header .btn{display:none}#menu{display:block}header.open nav{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--dk);padding:8px max(4vw,16px) 20px;border-bottom:1px solid var(--line)}header.open nav a{padding:14px 0;font-size:18px}}
+a{color:var(--g2)}
+h1,h2,h3{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0 0 .4em;letter-spacing:.01em}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:22px;font-weight:500}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(14,20,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{height:42px;width:auto}
+.brand b{font:600 18px/1 Oswald,sans-serif;display:block}
+.brand small{font-size:11px;color:var(--mute);letter-spacing:.04em}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--silver);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--card);color:#fff}
+nav a.cta{background:var(--g);color:#fff;font-weight:600}
+#menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:inherit}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:12px}}
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding-top:68px}
-.hero .txt{padding:clamp(40px,6vw,88px) max(4vw,16px) clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;max-width:760px;margin-left:auto;width:100%}
-.hero h1{font-size:clamp(40px,5.4vw,84px);font-stretch:125%;font-weight:900;line-height:.98}
-.hero h1 span{color:var(--g2)}
-.hero .lead{font-size:clamp(17px,1.5vw,20px);color:#d5ddd8;margin:24px 0 32px;max-width:46ch}
-.hero .duo{min-height:420px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.figs div{padding:18px 16px 0 0}
-.figs b{display:block;font:900 clamp(28px,2.8vw,42px)/1 var(--wide);font-stretch:112%}
-.figs span{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .duo{order:-1;min-height:30svh;max-height:34svh}.hero .txt{max-width:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;background:#0b100d}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,17,.15) 0%,rgba(14,20,17,.55) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:700;margin-bottom:.25em}
+.hero .tag{font-size:clamp(17px,1.8vw,21px);color:var(--silver);max-width:40ch}
+.trio{font:500 15px/1.4 Inter,sans-serif;color:var(--g2);margin:0 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;border:1px solid var(--silver);color:var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+.logo-hero{justify-self:end;width:min(320px,100%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.logo-hero{display:none}}
+/* facts strip */
+.facts{background:var(--g);color:#fff;padding-inline:max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+.facts div{padding:22px 8px}
+.facts b{display:block;font:600 clamp(28px,3.4vw,40px)/1 Oswald,sans-serif}
+.facts span{font-size:14px;opacity:.92}
+@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.tl li:last-child::before{background:var(--g2);border-color:var(--g2)}
+.tl b{font:600 26px/1 Oswald,sans-serif;color:var(--g2);display:block;margin-bottom:4px}
+.tl h3{font-size:19px;margin-bottom:.3em}
+.tl p{color:var(--mute);margin:0}
+.vm{display:grid;gap:16px;margin-top:28px}
+.vm div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.vm h3{color:var(--g2)}
+.vm p{margin:0}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
 /* services */
-.svhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
-.trades{list-style:none;margin:0;padding:0;border-top:6px solid var(--ink)}
-.trades li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 120px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--lineD);cursor:default}
-.trades h3{font-size:clamp(24px,2.6vw,36px);font-stretch:122%;font-weight:800;transition:color .2s}
-.trades p{margin:0;color:var(--mute2)}
-.trades .duo{height:96px}
-.light .duo{background:#3f8f2c}
-.light .duo img{filter:grayscale(1) contrast(1.05) brightness(1.35)}
-.trades li:hover h3{color:var(--gd)}
-@media(max-width:760px){.svhead{grid-template-columns:1fr;gap:16px}.trades li{grid-template-columns:minmax(0,1fr) 88px;gap:6px 16px}.trades p{grid-column:1}.trades .duo{grid-row:1/3;grid-column:2;height:88px}}
-/* tower */
-.tower .track{height:280vh;position:relative}
-.tower .stick{position:sticky;top:68px;height:calc(100svh - 68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.tower svg{width:100%;height:min(80svh,680px)}
-.stage-list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
-.stage-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .3s}
-.stage-list li b{font:800 15px/1.5 var(--wide);font-stretch:118%}
-.stage-list li.on{color:#fff}.stage-list li.on b{color:var(--g2)}
-.stage-list span{font-size:15px}
-@media(max-width:860px){.tower .track{height:230vh}.tower .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:4px;padding-top:20px}.tower h2{font-size:30px}.tower .lead{display:none}.stage-list{margin-top:12px}.stage-list li{padding:6px 0;grid-template-columns:56px 1fr}.stage-list li span{display:none}.tower svg{height:100%;max-height:56svh}}
-@media(prefers-reduced-motion:reduce){.tower .track{height:auto}.tower .stick{position:static;height:auto}}
+.svc{background:var(--bg2)}
+.core{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 56px}
+.core a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.core a:hover{border-color:var(--g)}
+.core img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.core div{padding:16px 18px 20px}
+.core p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:980px){.core{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.core{grid-template-columns:1fr}}
+.disc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);padding:36px 0;border-top:1px solid var(--line);align-items:center}
+.disc:nth-of-type(even) .pics{order:-1}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.pics.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--silver)}
+@media(max-width:860px){.disc{grid-template-columns:1fr}.disc:nth-of-type(even) .pics{order:0}.pics.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* testing steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.steps>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;border-top:4px solid var(--g)}
+.steps h3{font-size:20px}
+.steps dl{margin:0}
+.steps dt{font-weight:600;margin-top:12px}
+.steps dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+/* consultancy & partners */
+.sister{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,44px)}
+.sister ul{margin:0;padding-left:20px;color:var(--silver)}
+.sister li{margin:6px 0}
+@media(max-width:760px){.sister{grid-template-columns:1fr}}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.partners>div{background:#fff;color:#16201a;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.partners img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f4f6f5;padding:10px}
+.partners div div{padding:18px 20px 22px}
+.partners h3{color:#16201a}
+.partners p{color:#46534b;font-size:15px;margin:0}
+@media(max-width:900px){.partners{grid-template-columns:1fr}}
 /* projects */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px}
-.filters button{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 15px var(--wide);font-stretch:110%;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--pa)}
-.ptable{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
-.rowsP{border-top:6px solid var(--ink)}
-.rowsP button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr);gap:16px;width:100%;padding:16px 8px 16px 0;border-bottom:1px solid var(--lineD);cursor:pointer;transition:background .2s,padding .2s}
-.rowsP button:hover,.rowsP button[aria-selected=true]{background:#e4e7df;padding-left:10px}
-.rowsP button:focus-visible{outline:3px solid var(--gd);outline-offset:-3px}
-.rowsP .st{font-size:13px;font-weight:700;color:var(--gd)}
-.rowsP .st.Completed{color:var(--mute2)}
-.rowsP .nm{font:800 18px/1.25 var(--wide);font-stretch:112%}
-.rowsP .nm small{display:block;font:400 14px/1.4 var(--wide);color:var(--mute2);margin-top:3px}
-.rowsP .sc{font-size:14px;color:var(--mute2)}
-.preview{position:sticky;top:96px}
-.preview .duo{aspect-ratio:4/3;background:#fff}
-.preview .duo img{object-fit:contain;mix-blend-mode:normal;filter:none}
-.preview h3{margin-top:16px}
-.preview p{font-size:15px;color:var(--mute2);margin:6px 0 0}
-@media(max-width:900px){.ptable{grid-template-columns:1fr}.preview{display:none}.rowsP button{grid-template-columns:minmax(0,1fr);gap:2px}}
-/* company */
-.green{background:var(--gd)}
-.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px)}
-.years{list-style:none;margin:0;padding:0}
-.years li{display:grid;grid-template-columns:minmax(150px,.5fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid rgba(255,255,255,.25)}
-.years b{font:900 clamp(36px,4vw,60px)/.9 var(--wide);font-stretch:112%;color:var(--g2)}
-.years h3{margin-bottom:6px}
-.years p{margin:0;color:#d6e3d2}
-.vm{margin-top:40px;display:grid;gap:28px}
-.vm p{font-size:19px;color:#fff}
-@media(max-width:860px){.hist{grid-template-columns:1fr}.years li{grid-template-columns:96px minmax(0,1fr)}}
-/* partners */
-.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
-.cols4>div{border-top:6px solid var(--ink);padding-top:18px}
-.cols4 .logo{height:120px;background:#fff;display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
-.cols4 .logo img{max-height:100%;width:100%;object-fit:contain}
-.cols4 p{font-size:15px;color:var(--mute2);margin:8px 0 0}
-.lic{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:56px;padding-top:20px;border-top:1px solid var(--lineD);font-size:15px}
-.lic b{font-stretch:112%}
-@media(max-width:960px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cols4{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--silver);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.proj img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff}
+.proj div{padding:16px 18px 20px}
+.proj h3{font-size:21px;margin-bottom:.2em}
+.proj .st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#24331f;color:var(--g2);margin-bottom:10px}
+.proj .st.Ongoing{background:#3a3313;color:#f1d46b}
+.proj .st.Awarded{background:#16303a;color:#7ed3f0}
+.proj p{margin:0 0 6px;font-size:14.5px;color:var(--mute)}
+.proj p b{color:var(--silver);font-weight:500}
+/* licenses */
+.lic{background:var(--bg2)}
+.lics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.lics div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.lics b{display:block;font:500 18px/1.2 Oswald,sans-serif;margin-bottom:6px}
+.lics span{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.lics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
-.big{font:800 clamp(26px,3vw,40px)/1.15 var(--wide);font-stretch:118%;text-decoration:none;display:inline-block}
-a.big:hover{color:var(--g2)}
-@media(max-width:520px){.big{font-size:22px}}
-.big{overflow-wrap:anywhere}
-.cinfo{display:grid;gap:28px;margin-top:40px}
-form{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-form .full{grid-column:1/-1}
-label{display:grid;gap:8px;font-size:14px;font-weight:600;color:#dfe5e1}
-input,textarea{font:16px var(--wide);color:#fff;background:var(--dk2);border:1px solid var(--line);border-bottom:2px solid #6c7a70;padding:12px 14px;min-height:50px;width:100%;border-radius:0}
-input:focus,textarea:focus{outline:none;border-bottom-color:var(--g2);background:#1b241e}
-form .note{font-size:14px;color:var(--mute);margin:0}
-#sent{margin:0;color:var(--g2);min-height:1.5em}
-@media(max-width:860px){.contact{grid-template-columns:1fr}}
-@media(max-width:520px){form{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer img{height:36px;width:auto}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.cinfo{display:grid;gap:14px;margin-top:20px}
+.cinfo div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cinfo small{display:block;color:var(--mute);font-size:13px}
+.cinfo b{font-weight:500;font-size:17px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:14px}
+label{font-size:14px;color:var(--silver);display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form button{min-height:48px;border:0;border-radius:8px;background:var(--g);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+#sent{color:var(--g2);margin:0;min-height:1.4em}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+footer{background:#090d0b;border-top:1px solid var(--line);padding:36px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{height:48px;width:auto}
+
+/* ---- motion ---- */
+.core a,.proj,.partners>div{transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.core a:hover,.proj:hover,.partners>div:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.core a,.proj,.pics{overflow:hidden}
+.core img,.proj img,.pics img{transition:transform .5s ease}
+.core a:hover img,.proj:hover img,.pics img:hover{transform:scale(1.06)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .tl li.rv{transform:translateX(-28px)}
+.js .rv.in{opacity:1;transform:none}
+/* build section */
+.build{background:#0b100d;padding-inline:max(5vw,16px)}
+.build .track{height:260vh;position:relative}
+.build .stick{position:sticky;top:68px;height:calc(100vh - 68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.build svg{width:100%;height:min(78vh,640px)}
+.stages{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px}
+.stages li{padding:10px 14px;border-radius:8px;color:var(--mute);border-left:3px solid var(--line);transition:color .3s,border-color .3s,background .3s}
+.stages li.on{color:var(--ink);border-color:var(--g);background:var(--card)}
+.stages li b{display:block;font:500 18px/1.2 Oswald,sans-serif}
+.stages li span{font-size:14px}
+.meter{height:6px;background:var(--line);border-radius:3px;margin-top:18px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--g2)}
+@media(max-width:760px){.build .track{height:220vh}.build .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;padding-top:16px;gap:8px}.build h2{font-size:28px}.build .lead{display:none}.stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}.stages li{padding:6px 8px}.stages li span{display:none}.stages li b{font-size:14px}.build svg{height:100%;max-height:52vh}}
+/* before after */
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;margin-top:24px;max-width:960px;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tagl,.ba .tagr{position:absolute;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+.ba .tagl{left:12px}.ba .tagr{right:12px}
+.ba:focus-within .line::after{outline:3px solid var(--g2)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.core img,.proj img,.pics img,.core a,.proj{transition:none}.core a:hover img,.proj:hover img,.pics img:hover{transform:none}.build .track{height:auto}.build .stick{position:static;height:auto;padding-block:48px}}
+
+/* clients strip */
+.clients{background:#0b100d;border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.clients .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.clients small{color:var(--mute);font-size:13px;margin-right:6px}
+.clients span{font:500 17px/1.2 Oswald,sans-serif;color:var(--silver);letter-spacing:.01em}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:10px;margin-top:28px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:#000}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .4s;opacity:.92}
+.gal figure:hover img{transform:scale(1.06);opacity:1}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.gal .w2{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
 </style>
 </head>
 <body>
-<header id="hdr">
+<header>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="312" height="256"><span><b translate="no">H.O. Abalos BuildTech</b><small>Integrated Inc.</small></span></a>
-    <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#company">Company</a><a href="#partners">Partners</a></nav>
-    <a class="btn" href="#contact">Request a quote</a>
-    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="#top"><img src="img/logo.png" alt="HOA logo"><span><b>H.O. ABALOS BUILDTECH</b><small>INTEGRATED INC.</small></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#projects">Projects</a><a href="#onsite">On site</a><a href="#licenses">Licenses</a><a class="cta" href="#contact">Contact us</a>
+    </nav>
   </div>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="txt">
-    <div>
-      <p class="lbl">Contractor · Testing &amp; commissioning · Trading</p>
-      <h1>MEPF systems for <span>high-rise buildings.</span></h1>
-      <p class="lead">Mechanical, electrical, plumbing and fire protection, installed, tested and maintained by one team for towers, hospitals and rail stations across the Philippines.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="#projects">See projects</a></div>
-    </div>
-    <div class="figs">
-      <div><b>1996</b><span>First engineering firm founded</span></div>
-      <div><b>6</b><span>Trades under one contract</span></div>
-      <div><b>22</b><span>Projects in the profile</span></div>
-      <div><b>3</b><span>Brands we distribute</span></div>
-    </div>
-  </div>
-  <div class="duo on"><img src="img/hero.jpg" alt="Residential towers seen from street level" width="1246" height="1119" fetchpriority="high"></div>
-</section>
-
-<section class="light band" id="services">
+<section class="hero band" id="top">
+  <img src="img/hero.jpg" alt="High-rise towers seen from below">
   <div class="wrap">
-    <div class="svhead">
-      <h2>Six trades. One contract.</h2>
-      <p class="mute">From the first riser sleeve to the signed test report, one team carries the building's systems, so you deal with one contractor and one schedule.</p>
-    </div>
-    <ul class="trades">
-      <li><h3>Plumbing &amp; sanitary</h3><p>Water, drainage and sanitary lines: design, supply, installation and testing.</p><div class="duo"><img src="img/plumb2.jpg" alt="Welding a steel pipe" width="340" height="392" loading="lazy"></div></li>
-      <li><h3>Fire protection</h3><p>Sprinkler piping, standpipes and underground HDPE fire mains, to fire safety code.</p><div class="duo"><img src="img/fire3.jpg" alt="Installing an overhead sprinkler main" width="263" height="336" loading="lazy"></div></li>
-      <li><h3>Mechanical &amp; HVAC</h3><p>Ducting, air distribution and air-conditioning equipment.</p><div class="duo"><img src="img/mech1.jpg" alt="Outdoor air-conditioning units on a roof" width="480" height="417" loading="lazy"></div></li>
-      <li><h3>Electrical</h3><p>Service entrance, transformers, MCC panels, cable trays, building wiring and solar rooftops.</p><div class="duo"><img src="img/elec-mcc.jpg" alt="Motor control panels in an electrical room" width="452" height="292" loading="lazy"></div></li>
-      <li><h3>Testing &amp; commissioning</h3><p>Megger, grounding, thermal scanning, secondary injection and power quality, with certified reports.</p><div class="duo"><img src="img/tc-xfmr.jpg" alt="Engineers testing a power transformer" width="448" height="347" loading="lazy"></div></li>
-      <li><h3>Preventive maintenance</h3><p>Panel board testing, thermal scans and cleaning of switchgear and transformers.</p><div class="duo"><img src="img/pm-panel.jpg" alt="Technicians testing a panel board" width="615" height="410" loading="lazy"></div></li>
-    </ul>
-  </div>
-</section>
-
-<section class="tower" aria-labelledby="tw-h">
-  <div class="wrap track">
-    <div class="stick">
-      <div>
-        <h2 id="tw-h">How a tower gets its systems</h2>
-        <p class="lead mute" style="margin-top:16px">Scroll to build it.</p>
-        <ol class="stage-list" id="stages">
-          <li><b>Frame</b><span>Sleeves and embeds set as each slab is poured.</span></li>
-          <li><b>Plumbing</b><span>Risers, branch lines and sanitary stacks climb with the floors.</span></li>
-          <li><b>Fire</b><span>Standpipes and sprinkler mains on every level.</span></li>
-          <li><b>Power</b><span>Service entrance, feeders, trays and panels.</span></li>
-          <li><b>HVAC</b><span>Ducts and rooftop units.</span></li>
-          <li><b>Handover</b><span>Tested, documented, signed off.</span></li>
-        </ol>
-      </div>
-      <svg id="tower" viewBox="0 0 420 560" role="img" aria-label="Line drawing of a tower being built floor by floor, with plumbing, fire, power and HVAC lines drawn in">
-        <g stroke="#2a352d" stroke-width="1"><path d="M0 520H420"/><path d="M20 520V300h40v220M360 520V260h50v260"/></g>
-        <g id="crane" fill="none" stroke="#79c94f" stroke-width="2"><path d="M320 520V70M320 80H120M320 80h50M320 70l-200 10M320 70l50 10"/><path id="hook" d="M180 80v40"/></g>
-        <g id="floors"></g><g id="sys" fill="none" stroke-width="3" stroke-linecap="square"></g>
-        <g id="roof" opacity="0" fill="#79c94f"><rect x="160" y="100" width="40" height="16"/><rect x="214" y="100" width="40" height="16"/></g>
-        <text id="done" x="380" y="160" text-anchor="end" opacity="0" fill="#79c94f" font-family="Archivo" font-weight="800" font-size="22">Handed over</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="light band" id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <p class="mute" style="margin-top:16px">For Suntrust Properties, P.A. Properties, Vista Residences, Landgroup and others. Select a project to see it.</p>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" data-f="all" aria-pressed="true">All 22</button>
-      <button type="button" data-f="Ongoing" aria-pressed="false">Ongoing</button>
-      <button type="button" data-f="Awarded" aria-pressed="false">Recently awarded</button>
-      <button type="button" data-f="Completed" aria-pressed="false">Completed</button>
-    </div>
-    <div class="ptable">
-      <div class="rowsP" id="plist" role="listbox" aria-label="Projects"></div>
-      <aside class="preview" aria-live="polite"><div class="duo"><img id="pv-img" src="img/pr-mrt7.jpg" alt="" width="410" height="309"></div><h3 id="pv-name"></h3><p id="pv-scope"></p></aside>
-    </div>
-  </div>
-</section>
-
-<section class="green band" id="company">
-  <div class="wrap hist">
     <div>
-      <h2>Thirty years of building systems</h2>
-      <p style="margin-top:20px;color:#d6e3d2">Founded by Engr. Hilario O. Abalos, PME. Our sister firm, H.O. Abalos Engineering Consultancy Inc., handles design: energy and technical audits, cost estimates and professional sign and seal for permits.</p>
+      <p class="trio">Contractor · Testing &amp; Commissioning · Trading</p>
+      <h1>Integrated engineering solutions for high-rise developments</h1>
+      <p class="tag">Mechanical, electrical, plumbing and fire protection systems, built, tested and maintained by a team with an engineering legacy that started in 1996.</p>
+      <div class="btns"><a class="btn" href="#projects">See our projects</a><a class="btn alt" href="#contact">Request a quote</a></div>
+    </div>
+    <img class="logo-hero" src="img/logo.png" alt="">
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div><b>1996</b><span>Engineering roots since</span></div>
+    <div><b>MEPF</b><span>Full-scope systems contractor</span></div>
+    <div><b>20+</b><span>Residential, commercial and infrastructure projects</span></div>
+    <div><b>3</b><span>Authorized distribution partnerships</span></div>
+  </div>
+</section>
+
+
+<section class="clients" aria-label="Clients">
+  <div class="wrap"><small>Clients include</small><span>Suntrust Properties</span><span>P.A. Properties</span><span>Vista Residences</span><span>Landgroup</span><span>Kalayaan Engineering</span><span>MHE Demag</span><span>DNS Industries</span><span>Pueblo De Panay</span></div>
+</section>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Three decades of building systems</h2>
+      <p class="lead">Founded by Engr. Hilario O. Abalos, PME, the company grew from an engineering trading business into a full MEPF contractor for high-rise residential developments across the Philippines.</p>
       <div class="vm">
-        <div class="rule"><p class="lbl" style="color:#bfe6a8">Vision</p><p>To continue the engineering legacy built through decades of dedication, becoming a trusted leader in construction, MEPF systems, and engineering solutions in the Philippines.</p></div>
-        <div class="rule"><p class="lbl" style="color:#bfe6a8">Mission</p><p>To deliver reliable construction and engineering services with integrity, technical excellence, and a commitment to building lasting partnerships and stronger communities.</p></div>
+        <div><h3>Vision</h3><p>To continue the engineering legacy built through decades of dedication, becoming a trusted leader in construction, MEPF systems, and engineering solutions in the Philippines.</p></div>
+        <div><h3>Mission</h3><p>To deliver reliable construction and engineering services with integrity, technical excellence, and a commitment to building lasting partnerships and stronger communities.</p></div>
       </div>
     </div>
-    <ol class="years">
-      <li><b>1996</b><div><h3>Jolar Engineering &amp; Industrial Sales</h3><p>Engineering materials, steel fabrication and building maintenance units for high-rises.</p></div></li>
-      <li><b>2009</b><div><h3>Into building systems</h3><p>Plumbing and fire protection for mid-rise condominium developments.</p></div></li>
-      <li><b>2012</b><div><h3>H.O. Abalos Builders Inc.</h3><p>Incorporated as an MEPF contractor for high-rise residential developments.</p></div></li>
-      <li><b>2026</b><div><h3>H.O. Abalos BuildTech Integrated Inc.</h3><p>Adds testing and commissioning, inspection and preventive maintenance, and trading of materials.</p></div></li>
+    <ol class="tl">
+      <li class="rv"><b>1996</b><h3>Jolar Engineering &amp; Industrial Sales</h3><p>Began as a trading business specializing in engineering materials, steel fabrication, and installation of building maintenance units for high-rise buildings.</p></li>
+      <li class="rv"><b>2009</b><h3>Expansion to building systems</h3><p>Expanded into Mechanical, Electrical, Plumbing, and Fire Protection (MEPF) works, particularly plumbing and fire protection systems for mid-rise condominium developments.</p></li>
+      <li class="rv"><b>2012</b><h3>H.O. Abalos Builders Inc. incorporated</h3><p>Formally incorporated, strengthening its role as a contractor specializing in MEPF systems installation for high-rise residential developments.</p></li>
+      <li class="rv"><b>2026</b><h3>H.O. Abalos BuildTech Integrated Inc.</h3><p>A new chapter: MEPF contracting, testing and commissioning, engineering systems inspection and preventive maintenance, and trading of engineering and construction materials.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="light band" id="partners">
-  <div class="wrap">
-    <h2>Brands we supply</h2>
-    <div class="cols4">
-      <div><div class="logo"><img src="img/p-tanda.jpg" alt="TANDA TNA fire alarm system" width="500" height="590" loading="lazy"></div><h3>TANDA</h3><p>Certified partner and distributor of TNA fire detection and alarm systems, with LPCB-certified technology.</p></div>
-      <div><div class="logo"><img src="img/p-hisense.jpg" alt="Hisense HVAC" width="900" height="306" loading="lazy"></div><h3>Hisense</h3><p>Authorized distributor of Hisense air conditioning, with supply and technical support.</p></div>
-      <div><div class="logo"><img src="img/p-gns.jpg" alt="GNS sealant and adhesive range" width="845" height="486" loading="lazy"></div><h3>GNS</h3><p>Silicone and acrylic sealants, PU foam and construction adhesives from GNS One-Stop Adhesive.</p></div>
-      <div><div class="logo duo on" style="background:#fff"><img src="img/svc-trade.jpg" alt="Construction sealants and materials" width="334" height="292" loading="lazy"></div><h3>Materials</h3><p>Engineering and construction materials supplied with the systems we install.</p></div>
+
+<section class="build" id="build" aria-label="How we build">
+  <div class="track">
+    <div class="stick">
+      <div>
+        <h2>From slab to handover</h2>
+        <p class="lead">Scroll to watch a tower come together, system by system.</p>
+        <ol class="stages" id="stages">
+          <li><b>Structure</b><span>We coordinate sleeves and embeds as floors go up.</span></li>
+          <li><b>Plumbing</b><span>Risers, branch lines and sanitary stacks.</span></li>
+          <li><b>Fire protection</b><span>Standpipes, sprinkler mains and HDPE fire lines.</span></li>
+          <li><b>Electrical</b><span>Service entrance, feeders, trays and panels.</span></li>
+          <li><b>HVAC</b><span>Ducting, air distribution and rooftop units.</span></li>
+          <li><b>Commissioning</b><span>Tested, documented and handed over.</span></li>
+        </ol>
+        <div class="meter"><i id="meter"></i></div>
+      </div>
+      <svg id="tower" viewBox="0 0 400 520" role="img" aria-label="Illustrated tower being built floor by floor, with plumbing, fire, electrical and HVAC lines">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a22"/><stop offset="1" stop-color="#0b100d"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b5a48"/><stop offset="1" stop-color="#22362b"/></linearGradient></defs>
+        <rect width="400" height="520" fill="url(#sky)"/>
+        <g fill="#16221b"><rect x="10" y="300" width="50" height="190"/><rect x="330" y="260" width="60" height="230"/><rect x="62" y="360" width="34" height="130"/></g>
+        <rect x="0" y="490" width="400" height="30" fill="#2a332d"/>
+        <g id="crane" stroke="#f1d46b" stroke-width="3" fill="none"><path d="M300 490V60M300 70H110M300 70h40M300 60l-190 10M300 60l40 10"/><path id="hook" d="M150 70v60" stroke-width="1.5"/></g>
+        <g id="floors"></g>
+        <g id="sys" fill="none" stroke-width="3" stroke-linecap="round"></g>
+        <g id="roof" opacity="0"><rect x="150" y="88" width="34" height="18" fill="#cfd6d2"/><rect x="190" y="88" width="34" height="18" fill="#cfd6d2"/><path d="M155 92h24M195 92h24" stroke="#8fa098"/></g>
+        <g id="done" opacity="0"><circle cx="330" cy="140" r="26" fill="#4fae32"/><path d="M318 140l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      </svg>
     </div>
-    <div class="lic"><b>Registered:</b><span>SEC</span><span>BIR (Form 2303)</span><span>City of Antipolo business permit</span><span>SSS</span><span>Pag-IBIG Fund</span></div>
+  </div>
+</section>
+<section class="svc band" id="services">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead">One contractor for the systems that keep a building running, from first pipe to final test report.</p>
+    <div class="core">
+      <a href="#plumbing"><img src="img/svc-mepf.jpg" alt="Installed piping and ductwork"><div><h3>MEPF contracting</h3><p>Mechanical, electrical, plumbing and fire protection works for high-rise developments.</p></div></a>
+      <a href="#testing"><img src="img/svc-tc.jpg" alt="Thermal imaging of an electrical panel"><div><h3>Testing &amp; commissioning</h3><p>End-to-end systems testing and commissioning of MEPFS systems.</p></div></a>
+      <a href="#maintenance"><img src="img/pm-panel.jpg" alt="Technicians testing a panel board"><div><h3>Inspection &amp; preventive maintenance</h3><p>Engineering systems inspection and scheduled preventive maintenance.</p></div></a>
+      <a href="#partners"><img src="img/svc-trade.jpg" alt="Sealants and construction adhesives"><div><h3>Trading</h3><p>Supply of engineering and construction materials from authorized brands.</p></div></a>
+    </div>
+
+    <div class="disc" id="plumbing">
+      <div><h3>Plumbing and sanitary</h3><p>Design, supply, installation, and testing of complete plumbing and sanitary systems for residential, commercial, and high-rise developments.</p></div>
+      <div class="pics"><img src="img/plumb1.jpg" alt="Threading GI pipes"><img src="img/plumb2.jpg" alt="Welding pipe on site"><img src="img/plumb3.jpg" alt="Installed sanitary branch line"></div>
+    </div>
+    <div class="disc" id="fire">
+      <div><h3>Fire protection</h3><p>Design, installation, testing, and commissioning of fire protection systems including fire sprinkler piping, standpipe systems, fire suppression components, and HDPE piping for underground and fire protection networks, in compliance with applicable fire safety standards and regulations.</p></div>
+      <div class="pics"><img src="img/fire1.jpg" alt="Laying underground HDPE pipe"><img src="img/fire2.jpg" alt="HDPE fire main trench"><img src="img/fire3.jpg" alt="Overhead sprinkler pipe installation"></div>
+    </div>
+    <div class="disc" id="mechanical">
+      <div><h3>Mechanical (HVAC)</h3><p>Design, installation, and testing of HVAC systems including ducting works, air distribution systems, and air conditioning equipment, in compliance with mechanical and building standards.</p></div>
+      <div class="pics"><img src="img/mech1.jpg" alt="VRF outdoor units"><img src="img/mech2.jpg" alt="Technicians installing split-type units"><img src="img/mech3.jpg" alt="Ducting works"></div>
+    </div>
+    <div class="disc" id="electrical">
+      <div><h3>Electrical</h3><p>Power distribution from the service entrance to the last outlet, including renewable energy.</p>
+        <ul class="chips"><li>Cable ladder and tray</li><li>IMC / EMT conduit</li><li>MCC and control panels</li><li>Power transformers</li><li>Cable glanding and termination</li><li>Cable pulling</li><li>Service entrance</li><li>Building wiring</li><li>Solar rooftop</li></ul></div>
+      <div class="pics wide"><img src="img/elec-xfmr.jpg" alt="Power transformer installation"><img src="img/elec-mcc.jpg" alt="MCC and control panels"><img src="img/elec-svc.jpg" alt="Service entrance and pole transformer"><img src="img/elec-solar.jpg" alt="Solar rooftop installation"></div>
+    </div>
+    <div class="disc" id="maintenance">
+      <div><h3>Preventive maintenance</h3><p>Scheduled inspection and care that keeps electrical equipment safe and reliable.</p>
+        <ul class="chips"><li>Panel board electrical testing</li><li>Thermal scanning</li><li>Grounding rod electrical test</li><li>Cleaning of panel boards, switchgear and power transformers</li></ul></div>
+      <div class="pics"><img src="img/pm-thermal.jpg" alt="Thermal scanning"><img src="img/pm-ground.jpg" alt="Grounding rod test"><img src="img/pm-clean.jpg" alt="Transformer cleaning"></div>
+    </div>
+
+    <div id="testing" style="padding-top:36px;border-top:1px solid var(--line)">
+      <h3 style="font-size:28px">Electrical testing and commissioning</h3>
+      <p>Insulation resistance testing, power transformer testing, and a documented three-stage process from inspection to handover.</p>
+      <div class="steps">
+        <div><h3>Pre-commissioning</h3><dl>
+          <dt>Visual inspection &amp; audit</dt><dd>Equipment ratings checked against approved electrical plans and specifications.</dd>
+          <dt>Continuity &amp; point-to-point testing</dt><dd>All circuits complete, properly terminated and correctly identified.</dd>
+          <dt>Insulation resistance (Megger) test</dt><dd>Phase-to-phase and phase-to-ground for feeders and branch circuits.</dd>
+          <dt>Grounding system testing</dt><dd>Earth pit resistance by the Fall-of-Potential method.</dd></dl></div>
+        <div><h3>Functional &amp; operational tests</h3><dl>
+          <dt>Voltage &amp; phase verification</dt><dd>Correct voltage levels and phase rotation (ABC / CBA).</dd>
+          <dt>Load balancing &amp; thermal scanning</dt><dd>Current on each phase measured for a balanced load.</dd>
+          <dt>Infrared thermography</dt><dd>Panels, breakers and connections scanned under load for hot spots.</dd>
+          <dt>Secondary injection testing</dt><dd>ACB and MCCB tripping validated against time-current characteristics.</dd>
+          <dt>Power quality analysis</dt><dd>THD, voltage stability and power factor.</dd></dl></div>
+        <div><h3>Documentation &amp; handover</h3><dl>
+          <dt>Certified test reports</dt><dd>Insulation resistance, grounding and thermal scanning results.</dd>
+          <dt>As-built drawings</dt><dd>Final AutoCAD drawings reflecting actual site installations.</dd>
+          <dt>O&amp;M manuals</dt><dd>Data sheets, warranties and recommended maintenance schedules.</dd></dl></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="contact">
-  <div class="wrap contact">
+
+<section class="band" id="onsite">
+  <div class="wrap">
+    <h2>On site</h2>
+    <p class="lead">Our crews at work on plumbing, fire protection, mechanical, electrical and testing jobs.</p>
+    <div class="gal"><figure class="h2"><img src="img/plumb1.jpg" alt="Threading GI pipes on site" loading="lazy"><figcaption>Threading GI pipes on site</figcaption></figure><figure class="w2"><img src="img/fire1.jpg" alt="Laying an underground HDPE fire main" loading="lazy"><figcaption>Laying an underground HDPE fire main</figcaption></figure><figure class="h2"><img src="img/elec-svc.jpg" alt="Pole-mounted transformer and service entrance" loading="lazy"><figcaption>Pole-mounted transformer and service entrance</figcaption></figure><figure class=""><img src="img/mech2.jpg" alt="Installing split-type air conditioners" loading="lazy"><figcaption>Installing split-type air conditioners</figcaption></figure><figure class=""><img src="img/plumb3.jpg" alt="Installed sanitary branch line" loading="lazy"><figcaption>Installed sanitary branch line</figcaption></figure><figure class="w2"><img src="img/elec-solar.jpg" alt="Solar rooftop installation" loading="lazy"><figcaption>Solar rooftop installation</figcaption></figure><figure class=""><img src="img/pm-ground.jpg" alt="Grounding rod resistance test" loading="lazy"><figcaption>Grounding rod resistance test</figcaption></figure><figure class="h2"><img src="img/mech3.jpg" alt="Ductwork and air distribution" loading="lazy"><figcaption>Ductwork and air distribution</figcaption></figure><figure class=""><img src="img/fire2.jpg" alt="HDPE fire line trench" loading="lazy"><figcaption>HDPE fire line trench</figcaption></figure><figure class=""><img src="img/pm-clean.jpg" alt="Transformer cleaning and inspection" loading="lazy"><figcaption>Transformer cleaning and inspection</figcaption></figure><figure class="w2"><img src="img/svc-tc.jpg" alt="Thermal scan of a live panel" loading="lazy"><figcaption>Thermal scan of a live panel</figcaption></figure><figure class=""><img src="img/elec-mcc.jpg" alt="MCC and control panels" loading="lazy"><figcaption>MCC and control panels</figcaption></figure></div>
+  </div>
+</section>
+<section class="band" id="partners">
+  <div class="wrap">
+    <div class="sister">
+      <div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px)">Design support from our sister company</h2>
+        <p>H.O. Abalos Engineering Consultancy Inc. focuses on the design side, providing specialized engineering design services that complement the group's construction and engineering projects.</p>
+        <ul><li>Energy audits</li><li>Technical audits and site inspections</li><li>Project management and cost estimates</li><li>Professional sign and seal for permits</li></ul>
+      </div>
+      <img src="img/tc-xfmr.jpg" alt="Engineers testing a power transformer" style="border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover">
+    </div>
+
+    <h2 style="margin-top:72px">Authorized distribution and partnership</h2>
+    <div class="partners">
+      <div><img src="img/p-tanda.jpg" alt="TANDA TNA fire alarm system platform"><div><h3>TANDA fire detection and alarm</h3><p>Certified partner and distributor of TANDA TNA Fire Detection and Alarm Systems in the Philippines, featuring LPCB-certified fire safety technology.</p></div></div>
+      <div><img src="img/p-hisense.jpg" alt="Hisense HVAC"><div><h3>Hisense air conditioning</h3><p>Authorized distributor of Hisense air conditioning systems, with professional supply and technical support.</p></div></div>
+      <div><img src="img/p-gns.jpg" alt="GNS sealants and adhesives range"><div><h3>GNS One-Stop Adhesive</h3><p>Silicone sealants, PU foam, acrylic sealants and construction adhesives, with reliable sourcing and technical assistance.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band svc" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Trusted by leading developers including Suntrust Properties, P.A. Properties, Vista Residences and Landgroup.</p>
+    <div class="tabs" role="group" aria-label="Filter projects">
+      <button id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button id="f-ongoing" data-f="Ongoing" aria-pressed="false">Ongoing</button>
+      <button id="f-awarded" data-f="Awarded" aria-pressed="false">Recently awarded</button>
+      <button id="f-completed" data-f="Completed" aria-pressed="false">Completed</button>
+    </div>
+    <div class="grid" id="plist"></div>
+    <div style="margin-top:56px">
+      <h3 style="font-size:28px">Before and after</h3>
+      <p>Drag the handle to compare the site during works with the finished building.</p>
+      <div class="ba" id="ba">
+        <img src="img/fire1.jpg" alt="Before: underground fire line works on site">
+        <img class="after" src="img/pr-sitiouno.jpg" alt="After: completed development">
+        <span class="line"></span>
+        <span class="tagl">Before</span><span class="tagr">After</span>
+        <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
+      </div>
+      <p class="note" style="margin-top:8px">Sample pairing using photos from the profile; the two photos are not from the same project yet.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="lic band" id="licenses">
+  <div class="wrap">
+    <h2>Licenses and permits</h2>
+    <p class="lead">Registered and compliant. Copies are available on request.</p>
+    <div class="lics">
+      <div><b>SEC</b><span>Certificate of Incorporation</span></div>
+      <div><b>BIR</b><span>Certificate of Registration (Form 2303)</span></div>
+      <div><b>City of Antipolo</b><span>Business Permit</span></div>
+      <div><b>SSS</b><span>Certificate of Registration</span></div>
+      <div><b>Pag-IBIG Fund</b><span>Certificate of Employer's Registration</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
     <div>
-      <h2>Request a quote</h2>
-      <p class="mute" style="margin-top:20px">Tell us the building, where it is and which systems you need. An engineer will reply.</p>
+      <h2>Let's talk about your project</h2>
+      <p class="lead">Tell us about your building, scope and timeline and our engineers will get back to you.</p>
       <div class="cinfo">
-        <div><p class="lbl">Call</p><a class="big" href="tel:+639670367126">0967 036 7126</a></div>
-        <div><p class="lbl">Email</p><a class="big" href="mailto:hoabuilders@gmail.com">hoabuilders@gmail.com</a></div>
-        <div><p class="lbl">Office</p><p class="big" style="font-size:clamp(20px,2vw,26px)">#8 Jasmin St., Lumang Bayan Executive Village, Mayamot, Antipolo City</p></div>
+        <div><small>Call us</small><b><a href="tel:+639670367126">0967-036-7126</a></b></div>
+        <div><small>Email</small><b><a href="mailto:hoabuilders@gmail.com">hoabuilders@gmail.com</a></b></div>
+        <div><small>Website</small><b><a href="https://www.hoabalosbuildtech.com">www.hoabalosbuildtech.com</a></b></div>
+        <div><small>Office</small><b>#8 Jasmin St., Lumang Bayan Executive Village, Mayamot, Antipolo City, Rizal</b></div>
       </div>
     </div>
-    <form id="qform" novalidate>
-      <label>Your name<input id="q-name" name="name" autocomplete="name" required></label>
-      <label>Company<input id="q-co" name="company" autocomplete="organization"></label>
-      <label>Email<input id="q-email" name="email" type="email" autocomplete="email" spellcheck="false" required></label>
-      <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel"></label>
-      <label class="full">Building and location<input id="q-bldg" name="building" autocomplete="off" placeholder="e.g. 25-storey residential tower, Pasig…"></label>
-      <label class="full">Systems needed<textarea id="q-msg" name="message" rows="4" placeholder="e.g. plumbing, fire protection and testing…"></textarea></label>
-      <div class="full"><button class="btn" type="submit">Send quote request</button></div>
-      <p id="sent" class="full" aria-live="polite"></p>
-      <p class="note full">Sending opens your email app with the request addressed to hoabuilders@gmail.com.</p>
+    <form id="qform">
+      <div class="row2"><label>Name<input id="q-name" required autocomplete="name"></label><label>Company<input id="q-co" autocomplete="organization"></label></div>
+      <div class="row2"><label>Email<input id="q-email" type="email" required autocomplete="email"></label><label>Phone<input id="q-phone" type="tel" autocomplete="tel"></label></div>
+      <label>Service needed<select id="q-svc"><option>MEPF contracting</option><option>Plumbing and sanitary</option><option>Fire protection</option><option>Mechanical (HVAC)</option><option>Electrical</option><option>Testing and commissioning</option><option>Preventive maintenance</option><option>Materials and equipment supply</option></select></label>
+      <label>Project details<textarea id="q-msg" rows="5" placeholder="Location, building type, floors, target schedule"></textarea></label>
+      <button type="submit">Send inquiry</button>
+      <p id="sent" aria-live="polite"></p>
+      <p class="note">Inquiries go to hoabuilders@gmail.com. Sending opens your email app with the message filled in.</p>
     </form>
   </div>
 </section>
-</main>
 
 <footer>
-  <div class="wrap"><img src="img/logo.png" alt="H.O. Abalos BuildTech logo" width="312" height="256"><span>© 2026 H.O. Abalos BuildTech Integrated Inc. · Antipolo City, Rizal</span><a href="https://www.hoabalosbuildtech.com">www.hoabalosbuildtech.com</a></div>
+  <div class="wrap">
+    <img src="img/logo.png" alt="HOA logo">
+    <span>© 2026 H.O. Abalos BuildTech Integrated Inc. · Contractor · Testing &amp; Commissioning · Trading</span>
+    <span>Antipolo City, Rizal, Philippines</span>
+  </div>
 </footer>
 
 <script>
 {
 const P=[
- ['Ongoing','MRT 7 Lagro Station','SMC Mass Rail Transit 7','Novaliches, Quezon City','Fire protection','pr-mrt7'],
- ['Ongoing','Sofia Terraces','Suntrust Properties Inc.','Quezon Hill, Baguio City','Plumbing and sanitary, fire protection','pr-sofia'],
- ['Ongoing','Bradburry Heights','Vista Residences','Santa Cruz, Manila','MEPF works','pr-bradbury'],
- ['Ongoing','Suntrust Kirana','Sagada Development Corp.','Urbano Velasco Ave., Pasig','Plumbing and sanitary, electrical, fire protection','pr-kirana'],
- ['Ongoing','Suntrust Amadea, Phases 1 and 2','Suntrust Properties Inc.','Quezon Ave., Quezon City','Plumbing and sanitary, fire protection','pr-amadea'],
- ['Ongoing','Suntrust Ascentia','Multi System Development Corp.','Urbano Velasco Ave., Pasig','Plumbing and sanitary','pr-ascentia'],
- ['Ongoing','MWSS','Multisystem Development Corp.','Balara, Quezon City','Plumbing and sanitary, fire protection','pr-mwss'],
- ['Awarded',"St. Luke's Medical Center",'Kalayaan Engineering Co. Inc.','Quezon City','Fire protection','pr-stlukes'],
- ['Awarded','4 PH, JAB Residences','Cabalce Electrical Contractors Inc.','Paliparan, Cavite','Plumbing, fire protection and mechanical, 4 buildings','pr-jab'],
- ['Completed','Suntrust Solana, Phases 1 and 2','Suntrust Properties Inc.','Ermita, Manila','Fire protection','pr-solana'],
- ['Completed','The Avenue Residences','Landgroup Inc.','Novaliches, Quezon City','Fire protection, buildings 2 to 7','pr-avenue'],
- ['Completed','San Jose Residencias','P.A. Properties and Development Corp.','Sta. Rosa, Laguna','Plumbing and sanitary, fire protection, 7 buildings','pr-sanjose'],
- ['Completed','East Residences Ortigas','P.A. Properties and Development Corp.','Ortigas Ext., Pasig','Plumbing and sanitary, fire protection, 5 buildings','pr-east2'],
- ['Completed','East Residences Ortigas II','P.A. Properties and Development Corp.','Ortigas Ext., Pasig','Plumbing and sanitary, fire protection, 3 buildings','pr-east1'],
- ['Completed','San Jose Residencias Pasay','P.A. Properties and Development Corp.','Malibay, Pasay City','Plumbing, fire protection, land development','pr-sanjose2'],
- ['Completed','The North Grove','P.A. Properties and Development Corp.','Camarin, Caloocan City','Plumbing, fire protection, land development','pr-northgrove'],
- ['Completed','Sitio Uno','Pueblo De Panay','Roxas City, Capiz','Mechanical, electrical, plumbing, fire protection','pr-sitiouno'],
- ['Completed','DNS Industries plant','DNS Industries (Philippines) Corp.','Tanza, Cavite','Electrical, plumbing, fire protection, civil works','pr-dns'],
- ['Completed','Puregold Langgam','P.A. Properties and Development Corp.','San Pedro, Laguna','Fire protection','pr-puregold'],
- ['Completed','Robinsons Galleria','E.D. Buenviaje Corp.','Ortigas Center, Quezon City','Plumbing rehabilitation','pr-robinsons'],
- ['Completed','Suntrust Parkview','Suntrust Properties Inc.','Ermita, Manila','Plumbing rehabilitation','pr-parkview'],
- ['Completed','Cranes, hoists and parking systems','MHE Demag','Various sites','Building maintenance units, rail fastening, cranes, car parking','pr-mhe']
+ ['Ongoing','MRT 7 – Lagro Station','','Greater Lagro and Pasong Putik Proper, Novaliches, Quezon City','Fire protection','pr-mrt7'],
+ ['Ongoing','Sofia Terraces','Suntrust Properties Inc.','Barangay Quezon Hill, Baguio City','Plumbing and sanitary, fire protection','pr-sofia'],
+ ['Ongoing','Bradburry Heights','Vista Residences','1540 Alfonso Mendoza St., Santa Cruz, Manila','','pr-bradbury'],
+ ['Ongoing','Suntrust Kirana','Sagada Development Corporation','Urbano Velasco Ave., Pasig','Plumbing and sanitary, electrical, fire protection','pr-kirana'],
+ ['Ongoing','Suntrust Amadea, Phases 1 and 2','Suntrust Properties Inc.','Scout Reyes St. cor. Quezon Ave., Quezon City','Plumbing and sanitary, fire protection','pr-amadea'],
+ ['Ongoing','Suntrust Ascentia','Multi System Development Corporation','Urbano Velasco Ave., Pasig','Plumbing and sanitary','pr-ascentia'],
+ ['Ongoing','MWSS','Multisystem Development Corporation','Balara, Quezon City','Plumbing and sanitary, fire protection','pr-mwss'],
+ ['Awarded',"St. Luke's Medical Center",'Kalayaan Engineering Company Inc.','Quezon City','Fire protection','pr-stlukes'],
+ ['Awarded','4 PH, JAB Residences (4 buildings)','Cabalce Electrical Contractors Inc.','Paliparan, Cavite','Plumbing and sanitary, fire protection, mechanical','pr-jab'],
+ ['Completed','Suntrust Solana, Phases 1 and 2','Suntrust Properties Inc.','Natividad Lopez St., Ermita, Manila','Fire protection','pr-solana'],
+ ['Completed','The Avenue Residences, Bldgs 2–7','Landgroup Inc.','Tandang Sora Ext., Novaliches, Quezon City','Fire protection','pr-avenue'],
+ ['Completed','San Jose Residencias, Sta. Rosa','P.A. Properties and Development Corp.','Brgy. Balibago, Sta. Rosa, Laguna','Plumbing and sanitary, fire protection','pr-sanjose'],
+ ['Completed','East Residences Ortigas (Jade, Ivory, Amethyst, Topaz, Sapphire)','P.A. Properties and Development Corp.','Ciudad Grande II, Ortigas Ext., Pasig','Plumbing and sanitary, fire protection','pr-east2'],
+ ['Completed','East Residences Ortigas (Amber, Emerald, Garnet)','P.A. Properties and Development Corp.','Ciudad Grande II, Ortigas Ext., Pasig','Plumbing and sanitary, fire protection','pr-east1'],
+ ['Completed','San Jose Residencias, Pasay','P.A. Properties and Development Corp.','Edang St., Malibay, Pasay City','Plumbing and sanitary, fire protection, land development','pr-sanjose2'],
+ ['Completed','The North Grove (Hemlock, Sycamore)','P.A. Properties and Development Corp.','Susano Road, Camarin, Caloocan City','Plumbing and sanitary, fire protection, land development','pr-northgrove'],
+ ['Completed','Sitio Uno','Pueblo De Panay','Lawa-an, Roxas City, Capiz','Mechanical, electrical, plumbing and sanitary, fire protection','pr-sitiouno'],
+ ['Completed','DNS Industries (Philippines) Corp.','DNS Industries (Philippines) Corp.','Suntrust Ecotown, Tanza, Cavite','Electrical, plumbing and sanitary, fire protection, civil works','pr-dns'],
+ ['Completed','Puregold Commercial Building, Langgam','P.A. Properties and Development Corp.','Langgam, San Pedro, Laguna','Fire protection','pr-puregold'],
+ ['Completed','Robinsons Galleria','E.D. Buenviaje Corporation','Ortigas Center, Quezon City','Rehabilitation of plumbing system','pr-robinsons'],
+ ['Completed','Suntrust Parkview','Suntrust Properties Inc.','Natividad Lopez St., Ermita, Manila','Rehabilitation of plumbing system','pr-parkview'],
+ ['Completed','Building maintenance units, cranes and car parking','MHE Demag','','Building maintenance units, rail fastening system, cranes and hoists, car parking system','pr-mhe']
 ];
-const lab={Ongoing:'Ongoing',Awarded:'Awarded',Completed:'Completed'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const list=document.getElementById('plist'),pi=document.getElementById('pv-img'),pn=document.getElementById('pv-name'),ps=document.getElementById('pv-scope');
-const show=i=>{const p=P[i];pi.src='img/'+p[5]+'.jpg';pi.alt=p[1];pn.textContent=p[1];ps.textContent=p[2]+' · '+p[4];for(const b of list.children)b.setAttribute('aria-selected',b.dataset.i==i)};
-const render=f=>{list.innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>f==='all'||p[0]===f).map(([p,i])=>`<button type="button" role="option" data-i="${i}" aria-selected="false"><span class="st ${p[0]}">${lab[p[0]]}</span><span class="nm">${esc(p[1])}<small>${esc(p[2])} · ${esc(p[3])}</small></span><span class="sc">${esc(p[4])}</span></button>`).join('');show(+list.firstElementChild.dataset.i)};
-list.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-list.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-for(const b of document.querySelectorAll('.filters button'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.filters button'))x.setAttribute('aria-pressed',x===b);render(b.dataset.f)});
+const label={Ongoing:'Ongoing',Awarded:'Recently awarded',Completed:'Completed'};
+const list=document.getElementById('plist');
+const render=f=>{list.innerHTML=P.filter(p=>f==='all'||p[0]===f).map(([s,n,c,l,sc,img])=>`<article class="proj"><img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy"><div><span class="st ${s}">${label[s]}</span><h3>${esc(n)}</h3>${c?`<p><b>Client:</b> ${esc(c)}</p>`:''}${l?`<p><b>Location:</b> ${esc(l)}</p>`:''}${sc?`<p><b>Scope:</b> ${esc(sc)}</p>`:''}</div></article>`).join('')};
 render('all');
-/* menu */
-const hdr=document.getElementById('hdr'),menu=document.getElementById('menu');
-menu.addEventListener('click',()=>{const o=hdr.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-document.getElementById('nav').addEventListener('click',e=>{if(e.target.tagName==='A'){hdr.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);render(b.dataset.f)});
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* reveal */
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const el of document.querySelectorAll('.gal figure,.core a,.disc,.steps>div,.partners>div,.lics div,.vm div,.sister'))el.classList.add('rv');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+const watch=()=>{document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{if(rm){el.classList.add('in')}else{el.style.transitionDelay=el.closest('.tl')?(i%4)*0.15+'s':'0s';io.observe(el)}})};
+watch();
 /* tower */
 const NS='http://www.w3.org/2000/svg',F=12,fl=document.getElementById('floors'),sys=document.getElementById('sys');
 const mk=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e};
 const floors=[];
-for(let i=0;i<F;i++){const y=520-(i+1)*32,g=mk('g',{opacity:0},fl);mk('rect',{x:150,y,width:120,height:32,fill:'#161d18',stroke:'#dfe5e1','stroke-width':1.5},g);for(let w=0;w<5;w++)mk('rect',{x:158+w*23,y:y+9,width:14,height:14,fill:'#2a352d'},g);floors.push(g)}
-const tp=520-F*32;
-const lines=[['#5ab4f0',`M168 520V${tp+8}`],['#ff6b5a',`M186 520V${tp+8}M186 ${tp+20}H262`],['#f1d46b',`M232 520V${tp+8}M232 504H112`],['#dfe5e1',`M252 ${tp+4}V520`]].map(([c,d])=>{const p=mk('path',{d,stroke:c},sys),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return[p,L]});
-const st=[...document.querySelectorAll('#stages li')],roof=document.getElementById('roof'),done=document.getElementById('done'),crane=document.getElementById('crane'),hook=document.getElementById('hook'),track=document.querySelector('.tower .track');
-const cl=v=>Math.max(0,Math.min(1,v));
-const draw=p=>{const fp=cl(p/.35);floors.forEach((g,i)=>g.setAttribute('opacity',cl(fp*F-i)));hook.setAttribute('d','M180 80V'+(80+Math.max(30,(520-tp)*(1-fp)*.9)));lines.forEach(([e,L],i)=>{e.style.strokeDashoffset=L*(1-cl((p-.35-i*.12)/.12))});roof.setAttribute('opacity',cl((p-.8)/.06));done.setAttribute('opacity',cl((p-.92)/.05));crane.setAttribute('opacity',1-cl((p-.88)/.08));const k=p<.35?0:Math.min(5,1+Math.floor((p-.35)/.12));st.forEach((li,i)=>li.classList.toggle('on',i<=k))};
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let tick=false;
-const onS=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const r=track.getBoundingClientRect(),h=r.height-innerHeight;draw(cl(-r.top/(h>0?h:1)))})};
-if(rm)draw(1);else{addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS()}
-/* form */
+for(let i=0;i<F;i++){const y=490-(i+1)*32,g=mk('g',{opacity:0},fl);mk('rect',{x:140,y,width:120,height:32,fill:'url(#glass)',stroke:'#0e1411','stroke-width':2},g);mk('rect',{x:140,y:y+28,width:120,height:4,fill:'#7f8f86'},g);for(let w=0;w<4;w++)mk('rect',{x:148+w*28,y:y+7,width:20,height:16,fill:'#9fc3ae',opacity:.35},g);floors.push(g)}
+const top=490-F*32;
+const lines=[['#5ab4f0','M160 490V'+top],['#ff6b5a','M178 490V'+top+'M178 '+(top+12)+'H250'],['#f1d46b','M222 490V'+top+'M222 474H120'],['#cfd6d2','M240 '+top+'V490']].map(([c,d])=>{const p=mk('path',{d,stroke:c},sys);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return [p,L]});
+const st=[...document.querySelectorAll('#stages li')],meter=document.getElementById('meter'),roof=document.getElementById('roof'),done=document.getElementById('done'),crane=document.getElementById('crane'),hook=document.getElementById('hook'),track=document.querySelector('.build .track');
+const clamp=v=>Math.max(0,Math.min(1,v));
+const draw=p=>{
+  const fp=clamp(p/.35);floors.forEach((g,i)=>g.setAttribute('opacity',clamp(fp*F-i)));
+  hook.setAttribute('d','M150 70V'+(70+Math.max(10,(490-top)*(1-fp)*.9)));
+  lines.forEach(([el,L],i)=>{el.style.strokeDashoffset=L*(1-clamp((p-.35-i*.12)/.12))});
+  roof.setAttribute('opacity',clamp((p-.8)/.06));done.setAttribute('opacity',clamp((p-.92)/.05));crane.setAttribute('opacity',1-clamp((p-.88)/.08));
+  const k=p<.35?0:Math.min(5,1+Math.floor((p-.35)/.12));st.forEach((li,i)=>li.classList.toggle('on',i===k||(p>=.95&&i===5)));
+  meter.style.width=Math.round(p*100)+'%'};
+let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const r=track.getBoundingClientRect(),h=r.height-innerHeight;draw(clamp(-r.top/(h>0?h:1)))})};
+if(rm){draw(1);st.forEach(li=>li.classList.add('on'))}else{addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll()}
+/* before-after */
+const ba=document.getElementById('ba'),rg=document.getElementById('ba-range');
+rg.addEventListener('input',()=>ba.style.setProperty('--x',rg.value+'%'));
 const v=id=>document.getElementById(id).value.trim();
-document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();const out=document.getElementById('sent');
-  if(!v('q-name')||!/@/.test(v('q-email'))){out.textContent='Add your name and an email address with an @ so we can reply.';document.getElementById(v('q-name')?'q-email':'q-name').focus();return}
-  const body=`Name: ${v('q-name')}\nCompany: ${v('q-co')}\nEmail: ${v('q-email')}\nPhone: ${v('q-phone')}\nBuilding: ${v('q-bldg')}\n\n${v('q-msg')}`;
-  const href='mailto:hoabuilders@gmail.com?subject='+encodeURIComponent('Quote request: '+(v('q-bldg')||v('q-name')))+'&body='+encodeURIComponent(body);
-  out.textContent='Your email app should open with the request ready to send. If it does not, ';const a=document.createElement('a');a.href=href;a.textContent='open it here';out.append(a,'.');
-  try{location.href=href}catch(err){}});
+document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();
+  const body=`Name: ${v('q-name')}\nCompany: ${v('q-co')}\nEmail: ${v('q-email')}\nPhone: ${v('q-phone')}\nService: ${v('q-svc')}\n\n${v('q-msg')}`;
+  const href='mailto:hoabuilders@gmail.com?subject='+encodeURIComponent('Website inquiry: '+v('q-svc')+' – '+v('q-name'))+'&body='+encodeURIComponent(body);
+  const out=document.getElementById('sent');out.textContent='Your email app should open with the inquiry ready to send. If it does not, ';
+  const a=document.createElement('a');a.href=href;a.textContent='open it here';out.append(a,' or write to hoabuilders@gmail.com.');
+  try{location.href=href}catch(err){}
+});
 }
 </script>
 </body>
